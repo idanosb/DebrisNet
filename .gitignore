@@ -1,0 +1,19 @@
+# Course lecture material (not part of the project)
+Graph_Algo_*.pdf
+List_Graph_datasets.pdf
+
+# Office lock files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
