@@ -3,7 +3,7 @@
 # תכנון עבודה – רשת ההתקרבויות של שברי פסולת החלל
 
 **קורס:** אלגוריתמים בגרפים, ד"ר אבנר פריאל
-**צוות:** שחר מידן, עידן בויארסקי
+**צוות:** שחר מידן, עידן בוירסקי
 
 קבצים קשורים: `research_questions.md` (שאלות המחקר), `project_proposal_draft.md` (טיוטת ההצעה). מאגר הקוד: [github.com/idanosb/DebrisNet](https://github.com/idanosb/DebrisNet).
 
