@@ -4,9 +4,11 @@ Each input file holds the debris of one breakup event. The merged file keeps
 every column, adds a "group" column naming the event the piece came from, and
 drops the three parent satellites so that only debris remains.
 
-Usage: python scripts/merge_data.py
-Output: data/debris_all.csv
+Usage: python scripts/merge_data.py                  (reads data/gp/)
+       python scripts/merge_data.py --data <folder>  (reads <folder>/gp/, e.g. a snapshot)
+Output: debris_all.csv in the same data folder
 """
+import argparse
 from pathlib import Path
 
 import pandas as pd
@@ -16,8 +18,15 @@ import pandas as pd
 # so the script works no matter which folder it is run from.
 # __file__ = scripts/merge_data.py -> .parent = scripts/ -> .parent = project root
 ROOT = Path(__file__).resolve().parent.parent
-GP_DIR = ROOT / "data" / "gp"
-OUT = ROOT / "data" / "debris_all.csv"
+
+# --data picks another data folder (for example data/snapshots/2026-12-10);
+# without it the script uses data/, as before.
+parser = argparse.ArgumentParser(description="Merge the three CelesTrak debris files.")
+parser.add_argument("--data", default=ROOT / "data", type=Path,
+                    help="data folder with the downloads in gp/ (default: data/)")
+DATA_DIR = parser.parse_args().data.resolve()
+GP_DIR = DATA_DIR / "gp"
+OUT = DATA_DIR / "debris_all.csv"
 
 # Input files and the label each one gets in the "group" column.
 # The label is the breakup event the debris came from; later it is the

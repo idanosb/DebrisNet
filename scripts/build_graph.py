@@ -12,8 +12,10 @@ Edge attributes:
   min_dist_km, tca_utc, rel_speed_km_s
 
 Usage: python scripts/build_graph.py
+       python scripts/build_graph.py --data <folder>   (another data folder, e.g. a snapshot)
 Output: data/debris_graph.graphml   (load with nx.read_graphml)
 """
+import argparse
 from pathlib import Path
 
 import networkx as nx
@@ -22,9 +24,16 @@ import pandas as pd
 
 # Paths are built from this file's location, so the script runs from any folder.
 ROOT = Path(__file__).resolve().parent.parent
-NODES_IN = ROOT / "data" / "debris_all.csv"    # from merge_data.py
-EDGES_IN = ROOT / "data" / "edges.csv"         # from find_edges.py
-OUT = ROOT / "data" / "debris_graph.graphml"
+
+# --data picks another data folder (for example data/snapshots/2026-12-10);
+# without it the script uses data/, as before.
+parser = argparse.ArgumentParser(description="Build the close-approach graph.")
+parser.add_argument("--data", default=ROOT / "data", type=Path,
+                    help="data folder with debris_all.csv and edges.csv (default: data/)")
+DATA_DIR = parser.parse_args().data.resolve()
+NODES_IN = DATA_DIR / "debris_all.csv"    # from merge_data.py
+EDGES_IN = DATA_DIR / "edges.csv"         # from find_edges.py
+OUT = DATA_DIR / "debris_graph.graphml"
 
 # Physical constants (WGS-84 values, the same Earth model sgp4 uses).
 EARTH_RADIUS = 6378.137   # km, radius at the equator

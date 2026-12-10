@@ -15,10 +15,14 @@ The positions are never stored: they are computed in chunks and discarded,
 so memory stays small. Only the edges are saved.
 
 Usage: python scripts/find_edges.py
+       python scripts/find_edges.py --data <folder> --start YYYY-MM-DD
+         (another data folder, e.g. a snapshot; the window starts at 00:00 UTC
+          on that date, normally the day after the download)
 Input:  data/debris_all.csv   (from merge_data.py)
 Output: data/edges.csv        one row per edge:
         norad_a, norad_b, min_dist_km, tca_utc, rel_speed_km_s
 """
+import argparse
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -31,14 +35,24 @@ from sgp4.api import Satrec, SatrecArray, jday
 
 # Paths are built from this file's location, so the script runs from any folder.
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "debris_all.csv"
-OUT = ROOT / "data" / "edges.csv"
+
+# --data picks another data folder (for example data/snapshots/2026-12-10) and
+# --start the first day of its window; without them: data/ and 2026-11-21.
+parser = argparse.ArgumentParser(description="Find close approaches between debris pieces.")
+parser.add_argument("--data", default=ROOT / "data", type=Path,
+                    help="data folder with debris_all.csv (default: data/)")
+parser.add_argument("--start", default="2026-11-21",
+                    help="window start date, YYYY-MM-DD, at 00:00 UTC (default: 2026-11-21)")
+args = parser.parse_args()
+DATA_DIR = args.data.resolve()
+DATA = DATA_DIR / "debris_all.csv"
+OUT = DATA_DIR / "edges.csv"
 
 # --- parameters --------------------------------------------------------------
 THRESHOLD_KM = 5.0                     # edge threshold (same as CelesTrak SOCRATES)
 DAYS = 7                               # simulation window (same as SOCRATES)
 STEP_S = 10.0                          # seconds between position computations
-START = datetime(2026, 11, 21, 0, 0, 0)  # UTC, day after the data download
+START = datetime.strptime(args.start, "%Y-%m-%d")  # UTC, day after the data download
 
 # Coarse search radius for the KD-tree.
 # Two pieces can approach each other at up to ~16 km/s (head-on in low orbit:
