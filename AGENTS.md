@@ -12,7 +12,7 @@ Most project docs are in Hebrew. Python on Windows here is `py`.
 | Plan, who does what, submission checklist | `work_plan.md` |
 | Rebuild a graph or add a week of data | `scripts/` (usage at the top of each script) and the section below |
 | Analysis part A: structure, betweenness, harmonic (Idan) | `notebooks/analysis_idan.ipynb` |
-| Analysis part B: eigenvector, Katz, PageRank, figures, 3D view, week comparison (Shachar) | `notebooks/analysis_shachar.ipynb` |
+| Analysis part B: data overview, diameter and group mixing, eigenvector, Katz, PageRank, altitude and density comparison, figures, 3D view, week comparison, communities (Shachar) | `notebooks/analysis_shachar.ipynb` |
 | Report | `report/report_draft.md` |
 | Milestone deck and notes | `presentation/` |
 | Original proposal | `project_proposal_draft.md` |
@@ -21,7 +21,6 @@ Most project docs are in Hebrew. Python on Windows here is `py`.
 
 - `data/gp/`: raw CelesTrak downloads from 20.11.2026. These produce week 1: `data/debris_all.csv`, `data/edges.csv`, `data/debris_graph.graphml`.
 - `data/snapshots/YYYY-MM-DD/`: later weeks, one folder per download, each laid out the same way (`gp/` plus the three output files).
-- `data/satcat_partial.csv`: CelesTrak SATCAT extract, for the RCS (object size) attribute.
 
 ## Pipeline
 
