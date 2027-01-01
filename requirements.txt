@@ -1,0 +1,5 @@
+networkx>=3.4
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+sgp4>=2.23
